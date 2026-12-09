@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { trackPostOpen } from "../analytics.js";
 import RowLinks from "../components/RowLinks.jsx";
 import { hackathons, jobs, posts, projects } from "../data/site.js";
 
@@ -34,7 +35,11 @@ function Work() {
             return (
               <div className={post ? "row row-linked" : "row"} key={project.name}>
                 {post ? (
-                  <Link className="row-title row-link" to={`/blog/${post.slug}`}>
+                  <Link
+                    className="row-title row-link"
+                    to={`/blog/${post.slug}`}
+                    onClick={() => trackPostOpen(post.slug, "work")}
+                  >
                     {project.name}
                   </Link>
                 ) : (
@@ -42,7 +47,7 @@ function Work() {
                 )}
                 <span className="row-date ui">{project.date}</span>
                 <p className="row-desc">{project.description}</p>
-                <RowLinks label={post && "Write-up"} items={project.links} />
+                <RowLinks label={post && "Write-up"} items={project.links} from="work" />
               </div>
             );
           })}
@@ -61,7 +66,7 @@ function Work() {
               </span>
               <span className="row-date ui">{hackathon.date}</span>
               <p className="row-desc">{hackathon.description}</p>
-              <RowLinks items={hackathon.links} />
+              <RowLinks items={hackathon.links} from="work" />
             </div>
           ))}
         </div>

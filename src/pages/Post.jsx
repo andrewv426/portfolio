@@ -1,6 +1,7 @@
 import { Children, isValidElement } from "react";
 import Markdown from "react-markdown";
 import { Link, Navigate, useParams } from "react-router-dom";
+import { trackOutbound } from "../analytics.js";
 import FlowDemo from "../components/FlowDemo.jsx";
 import { posts, typeLabels } from "../data/site.js";
 
@@ -59,7 +60,13 @@ function Post() {
       {links.length > 0 && (
         <p className="row-links ui">
           {links.map((link) => (
-            <a href={link.href} target="_blank" rel="noreferrer" key={link.label}>
+            <a
+              href={link.href}
+              target="_blank"
+              rel="noreferrer"
+              key={link.label}
+              onClick={() => trackOutbound(link.label, link.href, `post:${post.slug}`)}
+            >
               {link.label}
             </a>
           ))}

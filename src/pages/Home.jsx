@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { trackPostOpen, trackSocial } from "../analytics.js";
 import RowLinks from "../components/RowLinks.jsx";
 import { links, posts, typeLabels } from "../data/site.js";
 
@@ -57,12 +58,20 @@ function Home() {
           <div className="rows">
             {shown.map((post) => (
               <div className="row row-linked" key={post.slug}>
-                <Link className="row-title row-link" to={`/blog/${post.slug}`}>
+                <Link
+                  className="row-title row-link"
+                  to={`/blog/${post.slug}`}
+                  onClick={() => trackPostOpen(post.slug, "home")}
+                >
                   {post.title}
                 </Link>
                 <span className="row-date ui">{post.date}</span>
                 {post.summary && <p className="row-desc">{post.summary}</p>}
-                <RowLinks label={post.project ?? typeLabels[post.type]} items={post.links} />
+                <RowLinks
+                  label={post.project ?? typeLabels[post.type]}
+                  items={post.links}
+                  from="home"
+                />
               </div>
             ))}
           </div>
@@ -76,7 +85,14 @@ function Home() {
         <ul className="link-list">
           {links.map((link) => (
             <li key={link.label}>
-              <a href={link.href} target="_blank" rel="noreferrer">{link.label}</a>
+              <a
+                href={link.href}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => trackSocial(link.label, "more")}
+              >
+                {link.label}
+              </a>
             </li>
           ))}
         </ul>
