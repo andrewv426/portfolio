@@ -1,4 +1,5 @@
 import { NavLink, Outlet, ScrollRestoration } from "react-router-dom";
+import { trackSocial } from "./analytics.js";
 import Snowdrift from "./components/Snowdrift.jsx";
 import { handle } from "./data/site.js";
 
@@ -9,7 +10,12 @@ function App() {
         <article className="frame">
           <header className="site-header">
             <h1 className="site-title">
-              <a href={`https://x.com/${handle}`} target="_blank" rel="noreferrer">
+              <a
+                href={`https://x.com/${handle}`}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => trackSocial("X", "header")}
+              >
                 @{handle}
               </a>
             </h1>
